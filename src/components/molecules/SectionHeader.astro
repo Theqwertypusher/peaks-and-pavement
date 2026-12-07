@@ -1,0 +1,23 @@
+---
+import Heading from '@/components/atoms/Heading.astro';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  intro?: string | undefined;
+  tone?: 'accent' | 'brand';
+  dot?: boolean;
+}
+
+const { eyebrow, heading, intro, tone = 'accent', dot = false } = Astro.props;
+const toneClass = tone === 'accent' ? 'text-accent-200' : 'text-brand-200';
+---
+
+<div class="flex max-w-3xl flex-col gap-1">
+  <p class:list={['flex items-center gap-1 font-display text-caps tracking-widest uppercase', toneClass]}>
+    {dot && <span aria-hidden="true" class="size-2.5 rounded-full bg-current" />}
+    {eyebrow}
+  </p>
+  <Heading>{heading}</Heading>
+  {intro && <p class="mt-1 max-w-xl text-body text-muted">{intro}</p>}
+</div>

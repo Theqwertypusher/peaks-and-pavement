@@ -1,0 +1,93 @@
+@theme {
+  --color-*: initial;
+  --shadow-*: initial;
+
+  --color-brand-100: #c7ebdb;
+  --color-brand-200: #abcebf;
+  --color-brand-500: #88aa9c;
+  --color-brand-700: #2d4d41;
+  --color-brand-900: #1f3f34;
+
+  --color-accent-200: #ffb597;
+  --color-accent-500: #c25e30;
+  --color-accent-600: #9a3a0a;
+  --color-accent-700: #812e01;
+
+  --color-warning: #ffb77d;
+  --color-danger: #ffb4ab;
+
+  --color-sunken: #080e1a;
+  --color-surface: #0d131f;
+  --color-raised: #161c27;
+  --color-elevated: #1a202c;
+  --color-highlight: #242a36;
+  --color-highlight-strong: #333946;
+  --color-ink: #dde2f3;
+  --color-muted: #c1c8c3;
+  --color-on-accent: #f8fafc;
+  --color-border: #414845;
+  --color-border-strong: #8b928e;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+
+  --text-display: 3.5rem;
+  --text-display--line-height: 4rem;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
+  --text-display-sm: 2.25rem;
+  --text-display-sm--line-height: 2.75rem;
+  --text-display-sm--letter-spacing: -0.02em;
+  --text-display-sm--font-weight: 800;
+  --text-headline-lg: 2rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg-sm: 1.625rem;
+  --text-headline-lg-sm--line-height: 2.125rem;
+  --text-headline-lg-sm--letter-spacing: -0.015em;
+  --text-headline-lg-sm--font-weight: 700;
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 700;
+  --text-headline-sm: 1.25rem;
+  --text-headline-sm--line-height: 1.75rem;
+  --text-headline-sm--font-weight: 600;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.04em;
+  --text-label-lg--font-weight: 700;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.06em;
+  --text-label--font-weight: 600;
+  --text-caps: 0.6875rem;
+  --text-caps--line-height: 0.875rem;
+  --text-caps--letter-spacing: 0.1em;
+  --text-caps--font-weight: 800;
+
+  --container-page: 90rem;
+
+  --radius-chip: 0.25rem;
+  --radius-button: 0.5rem;
+  --radius-card: 0.75rem;
+
+  --shadow-low: 0 1px 8px rgb(0 0 0 / 0.25);
+  --shadow-raised: 0 10px 15px -3px rgb(0 0 0 / 0.35), 0 4px 6px -4px rgb(0 0 0 / 0.35);
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+  --shadow-glow: 0 4px 24px rgb(129 46 1 / 0.6);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: var(--ease-standard);
+
+  --z-header: 40;
+  --z-skip-link: 60;
+}

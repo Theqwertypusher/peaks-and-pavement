@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "deny": ["Bash(wrangler deploy:*)", "Bash(pnpm exec wrangler deploy:*)", "Bash(npx wrangler deploy:*)"],
+    "ask": ["Bash(pnpm add:*)", "Bash(vp add:*)", "Bash(npm install:*)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pnpm exec vp check --fix --no-error-on-unmatched-pattern >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pnpm check >/tmp/claude-check.log 2>&1 || { tail -40 /tmp/claude-check.log >&2; exit 2; }"
+          }
+        ]
+      }
+    ]
+  }
+}

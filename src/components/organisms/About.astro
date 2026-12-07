@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import Container from '@/components/atoms/Container.astro';
+import SectionHeader from '@/components/molecules/SectionHeader.astro';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  content: Site['about'];
+}
+
+const { content } = Astro.props;
+---
+
+<section id="about" class="bg-surface py-10 sm:py-16">
+  <Container>
+    <div
+      class="flex flex-col-reverse items-center justify-between gap-8 rounded-card border border-border/30 bg-elevated p-6 shadow-raised md:flex-row lg:p-10"
+    >
+      <div class="flex max-w-3xl flex-col gap-4">
+        <SectionHeader eyebrow={content.eyebrow} heading={content.heading} tone="brand" />
+        {content.paragraphs.map((paragraph) => <p class="text-body text-muted">{paragraph}</p>)}
+      </div>
+      <Image
+        src={content.photo.src}
+        alt={content.photo.alt}
+        widths={[208, 416]}
+        sizes="(min-width: 768px) 13rem, 11rem"
+        class="size-44 shrink-0 rounded-full border-2 border-brand-200/40 object-cover shadow-raised md:size-52"
+      />
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,44 @@
+---
+import Container from '@/components/atoms/Container.astro';
+import SectionHeader from '@/components/molecules/SectionHeader.astro';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  content: Site['comparison'];
+}
+
+const { content } = Astro.props;
+const cell = 'px-6 py-4 align-top';
+---
+
+<section class="bg-surface py-10 sm:py-16">
+  <Container>
+    <div class="rounded-card bg-elevated p-6 shadow-raised lg:p-10">
+      <SectionHeader eyebrow={content.eyebrow} heading={content.heading} intro={content.intro} />
+      <div class="mt-8 overflow-x-auto">
+        <table class="w-full min-w-xl text-left text-body">
+          <thead>
+            <tr class="bg-raised font-display text-headline-sm uppercase">
+              <th scope="col" class:list={[cell, 'rounded-l-button text-ink']}>{content.columns.topic}</th>
+              <th scope="col" class:list={[cell, 'bg-brand-900/20 text-brand-200']}>{content.columns.us}</th>
+              <th scope="col" class:list={[cell, 'rounded-r-button text-muted']}>{content.columns.them}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              content.rows.map((row) => (
+                <tr class="transition-colors odd:bg-elevated even:bg-raised/40 hover:bg-highlight">
+                  <th scope="row" class:list={[cell, 'font-semibold text-ink']}>
+                    {row.topic}
+                  </th>
+                  <td class:list={[cell, 'bg-brand-900/10 font-semibold text-brand-200']}>{row.us}</td>
+                  <td class:list={[cell, 'text-muted']}>{row.them}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Container>
+</section>

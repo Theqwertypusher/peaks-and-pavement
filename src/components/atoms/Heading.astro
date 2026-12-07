@@ -1,0 +1,24 @@
+---
+type Size = 'display' | 'section' | 'title' | 'subtitle';
+
+interface Props {
+  level?: 1 | 2 | 3;
+  size?: Size;
+  id?: string;
+}
+
+const defaultSize = { 1: 'display', 2: 'section', 3: 'title' } as const;
+const { level = 2, id } = Astro.props;
+const size: Size = Astro.props.size ?? defaultSize[level];
+const Tag = `h${level}` as const;
+const sizes: Record<Size, string> = {
+  display: 'text-display-sm uppercase sm:text-display',
+  section: 'text-headline-lg-sm uppercase sm:text-headline-lg',
+  title: 'text-headline-md',
+  subtitle: 'text-headline-sm',
+};
+---
+
+<Tag id={id} class:list={['font-display text-balance text-ink', sizes[size]]}>
+  <slot />
+</Tag>

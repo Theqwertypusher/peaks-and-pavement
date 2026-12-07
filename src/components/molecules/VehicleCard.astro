@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import Badge from '@/components/atoms/Badge.astro';
+import { buttonClass } from '@/components/atoms/Button';
+import Heading from '@/components/atoms/Heading.astro';
+import Icon from '@/components/atoms/Icon';
+import type { Vehicle } from '@/lib/site';
+
+interface Props {
+  vehicle: Vehicle;
+  featuresDialogId?: string | undefined;
+}
+
+const { vehicle, featuresDialogId } = Astro.props;
+const specTone = { brand: 'text-brand-200', accent: 'text-accent-200' };
+---
+
+<article
+  class="group @container flex flex-col overflow-hidden rounded-card bg-elevated shadow-raised transition hover:shadow-overlay"
+>
+  <div class="relative h-64 overflow-hidden bg-sunken">
+    <Image
+      src={vehicle.photo.src}
+      alt={vehicle.photo.alt}
+      widths={[480, 720]}
+      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+      class="size-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:group-hover:scale-100"
+    />
+    <div class="absolute inset-0 bg-linear-to-t from-elevated via-transparent to-sunken/30"></div>
+    {
+      vehicle.badges.length > 0 && (
+        <div class="absolute top-3 left-3 flex gap-1">
+          {vehicle.badges.map((badge) => (
+            <Badge tone={badge.tone}>{badge.label}</Badge>
+          ))}
+        </div>
+      )
+    }
+    <p class="absolute right-3 bottom-3 rounded-button bg-sunken/90 px-4 py-1 backdrop-blur-md">
+      <span class="font-display text-headline-sm font-bold text-accent-200">${vehicle.pricePerDay}</span>
+      <span class="text-body-sm text-muted">/day</span>
+    </p>
+  </div>
+  <div class="flex flex-1 flex-col justify-between gap-4 p-6">
+    <div>
+      <div class="mb-1 flex items-center justify-between gap-2">
+        <p class="font-display text-caps text-brand-200 uppercase">{vehicle.series}</p>
+        {
+          vehicle.rating && (
+            <p class="flex items-center gap-1 text-warning">
+              <Icon name="star" className="size-4" />
+              <span class="font-display text-label text-ink">{vehicle.rating.score}</span>
+              <span class="text-body-sm text-muted">({vehicle.rating.reviews})</span>
+              <span class="sr-only">out of 5 from {vehicle.rating.reviews} reviews</span>
+            </p>
+          )
+        }
+      </div>
+      <Heading level={3}>{vehicle.name}</Heading>
+      <p class="mt-1 text-body-sm text-muted">{vehicle.description}</p>
+    </div>
+    <dl class="grid grid-cols-2 gap-1 @xs:grid-cols-4 rounded-button bg-raised p-2 text-center">
+      {
+        vehicle.specs.map((spec) => (
+          <div class="flex flex-col">
+            <dt class="font-display text-caps text-muted uppercase">{spec.label}</dt>
+            <dd class:list={['font-display text-label-lg', spec.tone ? specTone[spec.tone] : 'text-ink']}>{spec.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="flex items-center gap-2 pt-1">
+      <a class={buttonClass({ fill: true })} href={`?vehicle=${vehicle.id}#contact`}>Instant book</a>
+      {
+        featuresDialogId && (
+          <button
+            type="button"
+            class={buttonClass({ variant: 'secondary' })}
+            commandfor={featuresDialogId}
+            command="show-modal"
+            aria-label={`Specs for the ${vehicle.name}`}
+          >
+            Specs
+          </button>
+        )
+      }
+    </div>
+  </div>
+</article>

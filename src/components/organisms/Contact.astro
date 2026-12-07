@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Container from '@/components/atoms/Container.astro';
+import Icon from '@/components/atoms/Icon';
+import SectionHeader from '@/components/molecules/SectionHeader.astro';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  content: Site['contact'];
+  phone: string | undefined;
+}
+
+const { content, phone } = Astro.props;
+---
+
+<section id="contact" class="bg-sunken py-10 sm:py-16">
+  <Container>
+    <div class="relative overflow-hidden rounded-card border border-border/30 bg-elevated p-6 shadow-overlay lg:p-10">
+      <Image
+        src={content.backdrop}
+        alt=""
+        widths={[768, 1408]}
+        sizes="100vw"
+        class="pointer-events-none absolute inset-0 size-full object-cover opacity-10 mix-blend-overlay"
+      />
+      <div class="relative grid items-start gap-10 lg:grid-cols-12">
+        <div class="flex flex-col gap-4 lg:col-span-5">
+          <SectionHeader eyebrow={content.eyebrow} heading={content.heading} intro={content.intro} tone="brand" />
+          <ul class="flex flex-col gap-2 pt-2">
+            {
+              content.highlights.map((highlight) => (
+                <li class="flex items-center gap-2 text-body-sm text-ink">
+                  <Icon name={highlight.icon} className="size-5 shrink-0 text-brand-200" />
+                  {highlight.text}
+                </li>
+              ))
+            }
+            {
+              phone && content.phonePrompt && (
+                <li class="flex items-center gap-2 text-body-sm text-ink">
+                  <Icon name="phone" className="size-5 shrink-0 text-accent-200" />
+                  <span>
+                    {content.phonePrompt}{' '}
+                    <a class="font-semibold whitespace-nowrap text-accent-200 underline-offset-4 hover:underline" href={`tel:${phone.replace(/[^+0-9]/g, '')}`}>
+                      {phone}
+                    </a>
+                  </span>
+                </li>
+              )
+            }
+          </ul>
+        </div>
+        <div class="rounded-card border border-border/20 bg-raised/90 p-6 shadow-overlay backdrop-blur-md lg:col-span-7">
+          <slot />
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

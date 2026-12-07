@@ -1,0 +1,40 @@
+---
+import Container from '@/components/atoms/Container.astro';
+import MobileMenu from '@/components/molecules/MobileMenu';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  business: Site['business'];
+  nav: Site['nav'];
+}
+
+const { business, nav } = Astro.props;
+---
+
+<header class="sticky top-0 z-(--z-header) bg-elevated/90 shadow-low backdrop-blur-xl">
+  <Container>
+    <div class="relative flex h-20 items-center justify-between gap-6">
+      <a href="/" class="flex flex-col">
+        <span class="font-display text-headline-sm tracking-tight text-ink uppercase">{business.name}</span>
+        <span class="font-display text-caps text-brand-200 uppercase">{business.tagline}</span>
+      </a>
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-6">
+          {
+            nav.map((link) => (
+              <li>
+                <a
+                  class="font-display text-label-lg tracking-wider text-muted uppercase transition-colors hover:text-ink"
+                  href={link.href}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <MobileMenu client:idle links={nav} />
+    </div>
+  </Container>
+</header>

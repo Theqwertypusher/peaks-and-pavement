@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import Badge from '@/components/atoms/Badge.astro';
+import Heading from '@/components/atoms/Heading.astro';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  destination: Site['destinations']['items'][number];
+}
+
+const { destination } = Astro.props;
+---
+
+<article class="group relative h-96 overflow-hidden rounded-card bg-elevated shadow-raised">
+  <Image
+    src={destination.photo.src}
+    alt={destination.photo.alt}
+    widths={[400, 640]}
+    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+    class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:group-hover:scale-100"
+  />
+  <div class="absolute inset-0 bg-linear-to-t from-sunken via-sunken/60 to-transparent"></div>
+  <div class="absolute top-4 left-4">
+    <Badge tone={destination.badge.tone}>{destination.badge.label}</Badge>
+  </div>
+  <div class="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4">
+    <p class="font-display text-caps text-brand-200 uppercase">{destination.distance}</p>
+    <Heading level={3} size="subtitle">{destination.title}</Heading>
+    <p class="text-body-sm text-muted">{destination.body}</p>
+  </div>
+</article>

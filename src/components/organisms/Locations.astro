@@ -1,0 +1,32 @@
+---
+import Container from '@/components/atoms/Container.astro';
+import LocationCard from '@/components/molecules/LocationCard.astro';
+import SectionHeader from '@/components/molecules/SectionHeader.astro';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  content: Site['locations'];
+}
+
+const { content } = Astro.props;
+const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(content.map.query)}&output=embed`;
+---
+
+<section id="locations" class="bg-surface py-10 sm:py-16">
+  <Container>
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div class="flex flex-col gap-6">
+        <SectionHeader eyebrow={content.eyebrow} heading={content.heading} intro={content.intro} />
+        <div class="flex flex-col gap-4">
+          {content.hubs.map((hub) => <LocationCard hub={hub} />)}
+        </div>
+      </div>
+      <iframe
+        src={mapUrl}
+        title={content.map.title}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="h-115 w-full rounded-card border-0 shadow-overlay"></iframe>
+    </div>
+  </Container>
+</section>

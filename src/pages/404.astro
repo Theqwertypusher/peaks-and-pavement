@@ -1,0 +1,26 @@
+---
+import Button from '@/components/atoms/Button';
+import Container from '@/components/atoms/Container.astro';
+import Heading from '@/components/atoms/Heading.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/site/content';
+---
+
+<BaseLayout
+  seo={{ title: `Page not found | ${site.business.name}`, description: site.seo.description }}
+  siteUrl={site.url}
+  businessName={site.business.name}
+  noindex
+>
+  <main id="main" class="py-32">
+    <Container width="narrow">
+      <div class="text-center">
+        <Heading level={1}>Page not found</Heading>
+        <p class="mt-4 text-body-lg text-muted">That page does not exist.</p>
+        <div class="mt-8">
+          <Button href="/">Back to the home page</Button>
+        </div>
+      </div>
+    </Container>
+  </main>
+</BaseLayout>

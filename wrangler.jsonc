@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "peaks-and-pavement",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "LEAD_TO": "owner@example.com",
+    "LEAD_CC": "",
+    "LEAD_FROM": "website@example.com",
+  },
+}

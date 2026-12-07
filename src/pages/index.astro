@@ -1,0 +1,39 @@
+---
+import About from '@/components/organisms/About.astro';
+import Comparison from '@/components/organisms/Comparison.astro';
+import Contact from '@/components/organisms/Contact.astro';
+import Destinations from '@/components/organisms/Destinations.astro';
+import Fleet from '@/components/organisms/Fleet.astro';
+import Footer from '@/components/organisms/Footer.astro';
+import Header from '@/components/organisms/Header.astro';
+import Hero from '@/components/organisms/Hero.astro';
+import LeadForm from '@/components/organisms/LeadForm';
+import Locations from '@/components/organisms/Locations.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/site/content';
+
+const vehicles = site.fleet.vehicles.map(({ id, name }) => ({ id, name }));
+const locations = site.locations.hubs.map((hub) => hub.name);
+---
+
+<BaseLayout seo={site.seo} siteUrl={site.url} businessName={site.business.name}>
+  <Header business={site.business} nav={site.nav} />
+  <main id="main">
+    <Hero content={site.hero} />
+    <Fleet content={site.fleet} />
+    <Destinations content={site.destinations} />
+    <Comparison content={site.comparison} />
+    <Locations content={site.locations} />
+    <Contact content={site.contact} phone={site.business.phone}>
+      <LeadForm
+        client:visible
+        vehicles={vehicles}
+        locations={locations}
+        successMessage={site.contact.successMessage}
+        turnstileSiteKey={site.contact.turnstileSiteKey}
+      />
+    </Contact>
+    <About content={site.about} />
+  </main>
+  <Footer business={site.business} note={site.footer.note} />
+</BaseLayout>

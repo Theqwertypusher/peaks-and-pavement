@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Container from '@/components/atoms/Container.astro';
+import Heading from '@/components/atoms/Heading.astro';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  content: Site['hero'];
+}
+
+const { content } = Astro.props;
+---
+
+<section id="top" class="relative overflow-hidden bg-sunken pt-16 pb-16 sm:pt-24">
+  <Image
+    src={content.background}
+    alt=""
+    widths={[768, 1376]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 size-full -scale-x-100 object-cover opacity-40 mix-blend-luminosity"
+  />
+  <div class="absolute inset-0 bg-linear-to-t from-surface/30 via-transparent to-transparent"></div>
+  <div class="absolute inset-0 bg-linear-to-r from-sunken/75 via-sunken/15 to-transparent"></div>
+  <Container>
+    <div class="relative">
+      <p
+        class="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full bg-elevated/80 px-4 py-1 shadow-raised backdrop-blur-md"
+      >
+        <span aria-hidden="true" class="relative flex size-2.5">
+          <span class="absolute inline-flex size-full rounded-full bg-brand-200 opacity-75 motion-safe:animate-ping"
+          ></span>
+          <span class="relative inline-flex size-2.5 rounded-full bg-brand-200"></span>
+        </span>
+        <span class="font-display text-caps text-muted uppercase">{content.status.label}</span>
+        <span class="font-display text-label text-brand-200">{content.status.value}</span>
+      </p>
+      <Heading level={1}>
+        {content.headline}<br />
+        <span class="text-accent-200">{content.headlineAccent}</span>
+      </Heading>
+      <p class="mt-4 max-w-2xl text-body-lg text-muted">{content.subheadline}</p>
+    </div>
+  </Container>
+</section>

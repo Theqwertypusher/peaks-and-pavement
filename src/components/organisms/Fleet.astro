@@ -1,0 +1,33 @@
+---
+import Container from '@/components/atoms/Container.astro';
+import SectionHeader from '@/components/molecules/SectionHeader.astro';
+import VehicleCard from '@/components/molecules/VehicleCard.astro';
+import VehicleFeatures from '@/components/molecules/VehicleFeatures.astro';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  content: Site['fleet'];
+}
+
+const { content } = Astro.props;
+const dialogId = (vehicleId: string) => `features-${vehicleId}`;
+---
+
+<section id="fleet" class="bg-surface py-10 sm:py-16">
+  <Container>
+    <SectionHeader eyebrow={content.eyebrow} heading={content.heading} intro={content.intro} dot />
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        content.vehicles.map((vehicle) => (
+          <VehicleCard vehicle={vehicle} featuresDialogId={vehicle.features ? dialogId(vehicle.id) : undefined} />
+        ))
+      }
+    </div>
+  </Container>
+  {
+    content.vehicles.map(
+      (vehicle) =>
+        vehicle.features && <VehicleFeatures id={dialogId(vehicle.id)} vehicle={vehicle} features={vehicle.features} />,
+    )
+  }
+</section>

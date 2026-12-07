@@ -1,0 +1,124 @@
+---
+import Badge from '@/components/atoms/Badge.astro';
+import Button, { buttonClass } from '@/components/atoms/Button';
+import Container from '@/components/atoms/Container.astro';
+import Heading from '@/components/atoms/Heading.astro';
+import Icon from '@/components/atoms/Icon';
+import type { IconName } from '@/components/atoms/Icon';
+import Select from '@/components/atoms/Select';
+import TextInput from '@/components/atoms/TextInput';
+import DestinationCard from '@/components/molecules/DestinationCard.astro';
+import FormField from '@/components/molecules/FormField';
+import LocationCard from '@/components/molecules/LocationCard.astro';
+import SectionHeader from '@/components/molecules/SectionHeader.astro';
+import VehicleCard from '@/components/molecules/VehicleCard.astro';
+import VehicleFeatures from '@/components/molecules/VehicleFeatures.astro';
+import About from '@/components/organisms/About.astro';
+import Comparison from '@/components/organisms/Comparison.astro';
+import Contact from '@/components/organisms/Contact.astro';
+import Destinations from '@/components/organisms/Destinations.astro';
+import Fleet from '@/components/organisms/Fleet.astro';
+import Footer from '@/components/organisms/Footer.astro';
+import Header from '@/components/organisms/Header.astro';
+import Hero from '@/components/organisms/Hero.astro';
+import LeadForm from '@/components/organisms/LeadForm';
+import Locations from '@/components/organisms/Locations.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/site/content';
+
+const icons: IconName[] = ['check', 'star', 'close', 'chevron', 'arrow', 'plane', 'city', 'mountain', 'verified', 'aid', 'phone'];
+const vehicle = site.fleet.vehicles.find((item) => item.features);
+const destination = site.destinations.items[0];
+const hub = site.locations.hubs[0];
+const vehicles = site.fleet.vehicles.map(({ id, name }) => ({ id, name }));
+const locations = site.locations.hubs.map((item) => item.name);
+const label = 'mt-12 mb-4 font-display text-caps tracking-widest text-muted uppercase';
+const panel = 'rounded-card border border-dashed border-border p-6';
+---
+
+<BaseLayout
+  seo={{ title: 'Component Gallery', description: 'Every atom, molecule and section in this site, for review.' }}
+  siteUrl={site.url}
+  businessName={site.business.name}
+  noindex
+>
+  <main id="main" class="py-12">
+    <Container>
+      <Heading level={1}>Component Gallery</Heading>
+      <p class="mt-2 text-muted">Dev-only. Every component with this site's content.</p>
+
+      <h2 class={label}>Atoms</h2>
+      <div data-gallery="atoms" class:list={[panel, 'flex flex-col gap-6']}>
+        <div class="flex flex-wrap items-center gap-4">
+          <Button href="#">Primary</Button>
+          <Button href="#" variant="secondary">Secondary</Button>
+          <Button href="#" variant="outline">Outline</Button>
+          <Button disabled>Disabled</Button>
+          <Button size="lg">Large</Button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge tone="brand">Brand badge</Badge>
+          <Badge tone="accent">Accent badge</Badge>
+          <Badge>Neutral badge</Badge>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-brand-200">
+          {icons.map((name) => <Icon name={name} className="size-6" />)}
+        </div>
+        <div class="grid gap-4 md:grid-cols-4">
+          <TextInput id="g-input" name="g-input" placeholder="Text input" />
+          <TextInput id="g-invalid" name="g-invalid" invalid />
+          <TextInput id="g-date" name="g-date" type="date" />
+          <Select id="g-select" name="g-select" options={locations} />
+        </div>
+        <div class="flex flex-col gap-2">
+          <Heading level={3} size="display">Display</Heading>
+          <Heading level={3} size="section">Section heading</Heading>
+          <Heading level={3}>Title heading</Heading>
+          <Heading level={3} size="subtitle">Subtitle heading</Heading>
+        </div>
+      </div>
+
+      <h2 class={label}>Molecules</h2>
+      <div data-gallery="molecules" class:list={[panel, 'grid gap-6 md:grid-cols-2 lg:grid-cols-3']}>
+        <div class="md:col-span-2 lg:col-span-3">
+          <SectionHeader eyebrow={site.fleet.eyebrow} heading={site.fleet.heading} intro={site.fleet.intro} dot />
+        </div>
+        {vehicle && <VehicleCard vehicle={vehicle} />}
+        {destination && <DestinationCard destination={destination} />}
+        <div class="flex flex-col gap-6">
+          {hub && <LocationCard hub={hub} />}
+          <FormField name="g-field" label="Field with error" error="This field has an error" />
+          {
+            vehicle?.features && (
+              <button type="button" class={buttonClass({ variant: 'secondary' })} commandfor="g-features" command="show-modal">
+                Open vehicle features
+              </button>
+            )
+          }
+        </div>
+      </div>
+      {vehicle?.features && <VehicleFeatures id="g-features" vehicle={vehicle} features={vehicle.features} />}
+    </Container>
+
+    <h2 class:list={[label, 'mx-auto max-w-page px-6']}>Organisms (sections)</h2>
+    <div data-gallery="organisms" class="border-y border-dashed border-border">
+      <Header business={site.business} nav={site.nav} />
+      <Hero content={site.hero} />
+      <Fleet content={site.fleet} />
+      <Destinations content={site.destinations} />
+      <Comparison content={site.comparison} />
+      <Locations content={site.locations} />
+      <Contact content={site.contact} phone={site.business.phone}>
+        <LeadForm
+          client:visible
+          vehicles={vehicles}
+          locations={locations}
+          successMessage={site.contact.successMessage}
+          turnstileSiteKey={site.contact.turnstileSiteKey}
+        />
+      </Contact>
+      <About content={site.about} />
+      <Footer business={site.business} note={site.footer.note} />
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: cp .dev.vars.example .dev.vars
+      - run: pnpm check
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse to deploy the template's demo content
+        run: |
+          if grep -q "templateDemo: true" src/site/content.ts; then
+            echo "Skipping deploy: src/site/content.ts still has templateDemo: true (run /new-project)."
+            echo "SKIP_DEPLOY=1" >> "$GITHUB_ENV"
+          fi
+      - name: Skip when Cloudflare is not set up yet
+        if: env.SKIP_DEPLOY != '1'
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "Skipping deploy: add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets (see TEMPLATE.md)."
+            echo "SKIP_DEPLOY=1" >> "$GITHUB_ENV"
+          fi
+      - uses: pnpm/action-setup@v4
+        if: env.SKIP_DEPLOY != '1'
+      - uses: actions/setup-node@v4
+        if: env.SKIP_DEPLOY != '1'
+        with:
+          node-version: 22
+          cache: pnpm
+      - if: env.SKIP_DEPLOY != '1'
+        run: pnpm install --frozen-lockfile && pnpm build
+      - if: env.SKIP_DEPLOY != '1'
+        run: pnpm exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

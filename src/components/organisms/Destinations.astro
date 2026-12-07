@@ -1,0 +1,21 @@
+---
+import Container from '@/components/atoms/Container.astro';
+import DestinationCard from '@/components/molecules/DestinationCard.astro';
+import SectionHeader from '@/components/molecules/SectionHeader.astro';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  content: Site['destinations'];
+}
+
+const { content } = Astro.props;
+---
+
+<section class="bg-raised py-10 sm:py-16">
+  <Container>
+    <SectionHeader eyebrow={content.eyebrow} heading={content.heading} intro={content.intro} tone="brand" />
+    <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {content.items.map((destination) => <DestinationCard destination={destination} />)}
+    </div>
+  </Container>
+</section>

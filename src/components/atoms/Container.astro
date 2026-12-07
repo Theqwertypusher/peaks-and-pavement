@@ -1,0 +1,12 @@
+---
+interface Props {
+  width?: 'narrow' | 'page';
+}
+
+const { width = 'page' } = Astro.props;
+const maxWidth = width === 'narrow' ? 'max-w-3xl' : 'max-w-page';
+---
+
+<div class:list={['mx-auto w-full px-4 sm:px-6', maxWidth]}>
+  <slot />
+</div>

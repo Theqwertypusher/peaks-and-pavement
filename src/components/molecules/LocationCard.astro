@@ -1,0 +1,26 @@
+---
+import Heading from '@/components/atoms/Heading.astro';
+import Icon from '@/components/atoms/Icon';
+import type { Site } from '@/lib/site';
+
+interface Props {
+  hub: Site['locations']['hubs'][number];
+}
+
+const { hub } = Astro.props;
+---
+
+<article class="flex items-start gap-4 rounded-card bg-elevated p-4 shadow-raised">
+  <div class="flex size-10 shrink-0 items-center justify-center rounded-button bg-brand-900 text-brand-200">
+    <Icon name={hub.icon} />
+  </div>
+  <div class="flex flex-col gap-1">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <Heading level={3} size="subtitle">{hub.name}</Heading>
+      <span class="rounded-chip bg-brand-900/30 px-2 py-0.5 font-display text-caps text-brand-200 uppercase">
+        {hub.badge}
+      </span>
+    </div>
+    <p class="text-body-sm text-muted">{hub.body}</p>
+  </div>
+</article>
